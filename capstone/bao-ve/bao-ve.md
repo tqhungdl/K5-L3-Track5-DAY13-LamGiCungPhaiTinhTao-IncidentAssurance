@@ -19,7 +19,7 @@
 | Hiện trạng và rủi ro của CaseCo | 1 | … | … |
 | Framework: vai trò, chính sách, kiểm soát | 2 | … | … |
 | Năm ưu tiên | 1 | … | … |
-| Chi phí và chỉ số | 1 | … | … |
+| Chi phí và chỉ số | 1 | SonVinUni | … |
 | Quyết định cần lãnh đạo ký | 1 | … | … |
 
 ## 3. Slide và quyết định cần ký

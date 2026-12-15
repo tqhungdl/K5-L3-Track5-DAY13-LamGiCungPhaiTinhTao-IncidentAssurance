@@ -10,7 +10,7 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
-| 1 | | | | |
+| 1 | SonVinUni | | | Phân loại R1–R4, xây dựng ba KPI Ngày 13 và cập nhật bảng KPI vận hành capstone. |
 | 2 | | | | |
 
 ## Vai trong ba chu trình và Lab 13
@@ -19,9 +19,9 @@ Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON, Markdow
 
 | Phần | Người gõ | Người đọc | Người chạy |
 |---|---|---|---|
-| Chu trình 1 · Phân loại sự cố | | | |
-| Chu trình 2 · Hợp đồng nhà cung cấp | | | |
-| Chu trình 3 · Ba chỉ số (trước buổi) | | | |
+| Chu trình 1 · Phân loại sự cố | SonVinUni | | |
+| Chu trình 2 · Hợp đồng nhà cung cấp | | SonVinUni | |
+| Chu trình 3 · Ba chỉ số (trước buổi) | | | SonVinUni |
 | Lab 13 | | | |
 
 ## Vai trong diễn tập sự cố (Lab 13)
@@ -30,7 +30,7 @@ Mỗi người nhận một vai và nói bằng giọng của vai đó trong c�
 
 | Vai | Việc trong diễn tập | Ai |
 |---|---|---|
-| Chỉ huy sự cố | Ra quyết định cuối ở mỗi bước, giữ giờ | |
+| Chỉ huy sự cố | Ra quyết định cuối ở mỗi bước, giữ giờ | SonVinUni (vai CHU_HT) |
 | DPO | Dữ liệu cá nhân, nghĩa vụ thông báo, hạn 72 giờ | |
 | Kỹ thuật | Chạy script, đọc nhật ký, thử biện pháp khoanh vùng | |
 | Pháp chế | Hợp đồng nhà cung cấp, rà soát mọi câu gửi ra ngoài | |
@@ -46,7 +46,7 @@ Bài trình bày 7 phút. Mỗi người nói ít nhất một phần, và hội
 | Hiện trạng và rủi ro của CaseCo | 1 phút | |
 | Framework: vai trò, chính sách, kiểm soát | 2 phút | |
 | Năm ưu tiên | 1 phút | |
-| Chi phí và chỉ số | 1 phút | |
+| Chi phí và chỉ số | 1 phút | SonVinUni |
 | Quyết định cần lãnh đạo ký | 1 phút | |
 | Ghi câu hỏi của hội đồng vào `bao-ve.md` | trong lúc hỏi đáp | |
 
