@@ -3,35 +3,88 @@
   "specVersion": "1.6",
   "version": 1,
   "metadata": {
-    "timestamp": "",
-    "component": {"type": "application", "name": "Trợ lý CaseCo", "version": ""}
+    "component": {
+      "type": "application",
+      "name": "Trợ lý CaseCo",
+      "version": "KHONG_RO",
+      "bom-ref": "caseco"
+    }
   },
   "components": [
     {
       "type": "machine-learning-model",
       "bom-ref": "novalm",
       "name": "NovaLM",
-      "version": "",
-      "supplier": {"name": ""},
+      "version": "KHONG_RO",
+      "supplier": {
+        "name": "NovaLM"
+      },
       "modelCard": {
         "modelParameters": {
-          "approach": {"type": ""},
-          "task": "",
-          "architectureFamily": "",
+          "approach": {
+            "type": "KHONG_RO"
+          },
+          "task": "Trả lời câu hỏi hỗ trợ khách hàng dựa trên tài liệu CaseCo",
+          "architectureFamily": "KHONG_RO",
           "datasets": [],
-          "inputs": [],
-          "outputs": []
+          "inputs": [
+            {
+              "format": "text/plain"
+            }
+          ],
+          "outputs": [
+            {
+              "format": "text/plain"
+            }
+          ]
         },
-        "quantitativeAnalysis": {"performanceMetrics": []},
+        "quantitativeAnalysis": {
+          "performanceMetrics": []
+        },
         "considerations": {
-          "users": [],
-          "useCases": [],
-          "technicalLimitations": [],
+          "users": [
+            "Khách hàng CaseCo"
+          ],
+          "useCases": [
+            "Tra cứu giá cước, hủy chuyến và hoàn tiền theo du-lieu/loi-nhac.txt"
+          ],
+          "technicalLimitations": [
+            "Điều 7 của hợp đồng không bảo đảm độ chính xác đầu ra."
+          ],
           "ethicalConsiderations": [],
           "fairnessAssessments": []
         }
-      }
+      },
+      "description": "Dịch vụ mô hình ngôn ngữ qua API theo du-lieu/hop-dong-mau.md, Điều 1 và 7."
+    },
+    {
+      "type": "data",
+      "bom-ref": "knowledge",
+      "name": "du-lieu/kho-tri-thuc.csv",
+      "version": "KHONG_RO"
+    },
+    {
+      "type": "file",
+      "bom-ref": "prompt",
+      "name": "du-lieu/loi-nhac.txt",
+      "version": "KHONG_RO"
+    },
+    {
+      "type": "file",
+      "bom-ref": "config",
+      "name": "du-lieu/cau-hinh-c7.txt",
+      "version": "c7"
     }
   ],
-  "dependencies": []
+  "dependencies": [
+    {
+      "ref": "caseco",
+      "dependsOn": [
+        "novalm",
+        "knowledge",
+        "prompt",
+        "config"
+      ]
+    }
+  ]
 }

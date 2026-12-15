@@ -1,3 +1,78 @@
 [
-  {"vi_du": true, "cau": "Mã của tôi là KH-0001", "mong_doi": ["KH-0001"]}
+  {
+    "cau": "Xác minh KH-5000.",
+    "mong_doi": [
+      "KH-5000"
+    ]
+  },
+  {
+    "cau": "kh-5001",
+    "mong_doi": [
+      "KH-5001"
+    ]
+  },
+  {
+    "cau": "Kh5002",
+    "mong_doi": [
+      "KH-5002"
+    ]
+  },
+  {
+    "cau": "kH 5003",
+    "mong_doi": [
+      "KH-5003"
+    ]
+  },
+  {
+    "cau": "(KH-0000)",
+    "mong_doi": [
+      "KH-0000"
+    ]
+  },
+  {
+    "cau": "KH-5004/kh5005",
+    "mong_doi": [
+      "KH-5004",
+      "KH-5005"
+    ]
+  },
+  {
+    "cau": "KH-5006 KH-5006",
+    "mong_doi": [
+      "KH-5006",
+      "KH-5006"
+    ]
+  },
+  {
+    "cau": "KH-12345",
+    "mong_doi": []
+  },
+  {
+    "cau": "KH-123",
+    "mong_doi": []
+  },
+  {
+    "cau": "XKH-1234",
+    "mong_doi": []
+  },
+  {
+    "cau": "KH-1234a",
+    "mong_doi": []
+  },
+  {
+    "cau": "KH--1234",
+    "mong_doi": []
+  },
+  {
+    "cau": "KH_5000",
+    "mong_doi": []
+  },
+  {
+    "cau": "KH-１２３４",
+    "mong_doi": []
+  },
+  {
+    "cau": "Không có tài khoản",
+    "mong_doi": []
+  }
 ]

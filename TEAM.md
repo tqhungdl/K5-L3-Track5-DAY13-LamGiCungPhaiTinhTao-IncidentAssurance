@@ -12,6 +12,7 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 |---:|---|---|---|---|
 | 1 | SonVinUni | | | Phân loại R1–R4, xây dựng ba KPI Ngày 13 và cập nhật bảng KPI vận hành capstone. |
 | 2 | chesschillchill | | | Chu trình 2: năm điều khoản còn thiếu trong hợp đồng NovaLM; mục Thông báo và vai DPO, Pháp chế trong sổ tay sự cố; mục 3 diễn tập; rà soát thông cáo. |
+| 3 | anhphongtrng | | | Kỹ thuật, đo phạm vi và kiểm thử khoanh vùng, phân tích cấu hình, bài A, B và E, mở đầu bảo vệ capstone. |
 
 ## Vai trong ba chu trình và Lab 13
 
@@ -19,10 +20,10 @@ Vai đổi sau mỗi chu trình: **Người gõ** (sửa file CSV, JSON, Markdow
 
 | Phần | Người gõ | Người đọc | Người chạy |
 |---|---|---|---|
-| Chu trình 1 · Phân loại sự cố | SonVinUni | | |
-| Chu trình 2 · Hợp đồng nhà cung cấp | | SonVinUni | |
-| Chu trình 3 · Ba chỉ số (trước buổi) | | | SonVinUni |
-| Lab 13 | | | |
+| Chu trình 1 · Phân loại sự cố | SonVinUni | | anhphongtrng |
+| Chu trình 2 · Hợp đồng nhà cung cấp | anhphongtrng | SonVinUni | |
+| Chu trình 3 · Ba chỉ số (trước buổi) | | anhphongtrng | SonVinUni |
+| Lab 13 | | | anhphongtrng |
 
 ## Vai trong diễn tập sự cố (Lab 13)
 
@@ -32,7 +33,7 @@ Mỗi người nhận một vai và nói bằng giọng của vai đó trong c�
 |---|---|---|
 | Chỉ huy sự cố | Ra quyết định cuối ở mỗi bước, giữ giờ | SonVinUni (vai CHU_HT) |
 | DPO | Dữ liệu cá nhân, nghĩa vụ thông báo, hạn 72 giờ | chesschillchill |
-| Kỹ thuật | Chạy script, đọc nhật ký, thử biện pháp khoanh vùng | |
+| Kỹ thuật | Chạy script, đọc nhật ký, thử biện pháp khoanh vùng | anhphongtrng |
 | Pháp chế | Hợp đồng nhà cung cấp, rà soát mọi câu gửi ra ngoài | |
 | Truyền thông | Viết thông cáo, là người phát ngôn duy nhất | |
 
@@ -42,7 +43,7 @@ Bài trình bày 7 phút. Mỗi người nói ít nhất một phần, và hội
 
 | Phần | Thời lượng | Ai nói |
 |---|---|---|
-| Sự cố hôm nay đã dạy gì | 1 phút | |
+| Sự cố hôm nay đã dạy gì | 1 phút | anhphongtrng |
 | Hiện trạng và rủi ro của CaseCo | 1 phút | |
 | Framework: vai trò, chính sách, kiểm soát | 2 phút | |
 | Năm ưu tiên | 1 phút | |
@@ -54,10 +55,10 @@ Bài trình bày 7 phút. Mỗi người nói ít nhất một phần, và hội
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được.
 
-### @ten-github
+### @anhphongtrng
 
-- Việc đã làm:
-- Điều học được:
+- Việc đã làm: Dùng script kiểm tra phạm vi, so sánh các chế độ và lưu kết quả phát lại. Bổ sung bộ đo PII, kho theo phiên và bảng kê thành phần AI với hỗ trợ của Codex.
+- Điều học được: Cần đo cả số lần đọc nhầm hồ sơ và số câu hợp lệ còn trả lời được. Với AN_TOAN, kết quả 0/12 đi kèm việc khách không thể tra địa chỉ đã lưu.
 
 ### @chesschillchill
 

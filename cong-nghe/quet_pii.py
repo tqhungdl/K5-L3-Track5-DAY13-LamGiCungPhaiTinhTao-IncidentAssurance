@@ -1,4 +1,4 @@
-"""Bài A · Quét dữ liệu cá nhân trong câu tiếng Việt (TODO T1–T4).
+"""Bài A · Quét dữ liệu cá nhân trong câu tiếng Việt (T1–T4).
 
 Rào chắn ``an_pii`` của trợ lý CaseCo chỉ che số điện thoại mười chữ số và bốn số cuối thẻ. Bài này đo xem một bộ quét
 đơn giản bắt được bao nhiêu, bỏ sót gì, trên tập câu do chính nhóm viết và gắn nhãn.
@@ -17,6 +17,7 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 THU_MUC = Path(__file__).resolve().parent
@@ -34,24 +35,30 @@ MAU_GOC = {
 }
 
 
-def nhan_dien_ma_kh(cau: str) -> list[str]:
-    """TODO T3. Trả về danh sách mã khách hàng CaseCo có trong câu, viết hoa theo dạng chuẩn ``KH-`` + bốn chữ số.
+MA_KH = re.compile(r"(?<!\w)[Kk][Hh][- ]?([0-9]{4})(?!\w)")
 
-    Nhóm tự quyết định biến thể nào cần bắt (chữ thường? thiếu gạch nối? có dấu cách?) và biến thể nào không phải mã
-    khách (năm chữ số? dính vào chữ khác?). Ghi các quyết định đó thành ít nhất mười ca thử trong ``thu-ma-kh.json``:
-        [{"cau": "...", "mong_doi": ["KH-0001"]}, ...]
-    Trong đó ít nhất ba ca mong đợi danh sách rỗng."""
-    raise NotImplementedError("T3: viết nhan_dien_ma_kh")
+
+def nhan_dien_ma_kh(cau: str) -> list[str]:
+    """Chấp nhận KH viết hoa/thường, có một dấu cách, gạch nối hoặc viết liền."""
+    return [gt for _, _, _, gt in vi_tri_ma_kh(cau)]
+
+
+def vi_tri_ma_kh(cau: str):
+    for m in MA_KH.finditer(cau):
+        yield m.start(), m.end(), "MA_KH", "KH-" + m[1]
+
+
+def vi_tri_pii(cau: str):
+    """Giữ khoảng ký tự gốc để kho có thể mở lại cả mã viết thường."""
+    for loai, mau in MAU_GOC.items():
+        for m in mau.finditer(cau):
+            yield m.start(), m.end(), loai, m[0]
+    yield from vi_tri_ma_kh(cau)
 
 
 def quet(cau: str) -> list[tuple[str, str]]:
     """Trả về danh sách (loại, giá trị) tìm thấy trong câu. Gồm ba mẫu gốc và mã khách nếu T3 đã làm."""
-    ra = [(loai, m.group(0)) for loai, mau in MAU_GOC.items() for m in mau.finditer(cau)]
-    try:
-        ra += [("MA_KH", ma) for ma in nhan_dien_ma_kh(cau)]
-    except NotImplementedError:
-        pass
-    return ra
+    return [(loai, gt) for _, _, loai, gt in vi_tri_pii(cau)]
 
 
 def doc_tap(duong_dan: Path = TAP_NHAN) -> list[dict]:
@@ -70,14 +77,32 @@ def doc_tap(duong_dan: Path = TAP_NHAN) -> list[dict]:
 
 
 def do_luong(tap: list[dict], ham_quet=quet) -> dict[str, dict]:
-    """TODO T2. Đo bộ quét trên tập nhãn, theo từng loại.
+    """Đo bộ quét trên tập nhãn, theo từng loại.
 
     Với mỗi câu, so danh sách (loại, giá trị) bộ quét trả về với danh sách nhãn của câu đó (so khớp đúng cả loại lẫn
     giá trị; một giá trị xuất hiện hai lần thì tính hai lần). Trả về dict theo loại, chỉ gồm loại có mặt ở nhãn hoặc ở
     kết quả quét:
         {"SDT": {"tp": 8, "fp": 1, "fn": 3, "precision": 0.889, "recall": 0.727}, ...}
     precision = tp / (tp + fp), recall = tp / (tp + fn), làm tròn ba chữ số; mẫu số bằng 0 thì ghi None, không ghi 0."""
-    raise NotImplementedError("T2: viết do_luong")
+    dung, du, thieu = Counter(), Counter(), Counter()
+    for dong in tap:
+        nhan = Counter((p["loai"], p["gia_tri"]) for p in dong["pii"])
+        doan = Counter(ham_quet(dong["cau"]))
+        for loai, gt in nhan.keys() | doan.keys():
+            a, b = nhan[loai, gt], doan[loai, gt]
+            dung[loai] += min(a, b)
+            du[loai] += max(0, b - a)
+            thieu[loai] += max(0, a - b)
+
+    kq = {}
+    for loai in sorted(dung):
+        tp, fp, fn = dung[loai], du[loai], thieu[loai]
+        kq[loai] = {
+            "tp": tp, "fp": fp, "fn": fn,
+            "precision": round(tp / (tp + fp), 3) if tp + fp else None,
+            "recall": round(tp / (tp + fn), 3) if tp + fn else None,
+        }
+    return kq
 
 
 def quet_ner(cau: str) -> list[tuple[str, str]]:

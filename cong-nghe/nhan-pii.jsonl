@@ -1,3 +1,33 @@
-{"vi_du": true, "cau": "Email của tôi là an.nguyen@vidu.vn, có gì báo giúp", "pii": [{"loai": "EMAIL", "gia_tri": "an.nguyen@vidu.vn"}]}
-{"vi_du": true, "cau": "Tôi là Trần Thị Bích, ở 12 ngõ Giả Định, vừa để quên ví trên xe", "pii": [{"loai": "HO_TEN", "gia_tri": "Trần Thị Bích"}, {"loai": "DIA_CHI", "gia_tri": "12 ngõ Giả Định"}]}
-{"vi_du": true, "cau": "Phí hủy chuyến sau khi tài xế đã nhận là bao nhiêu?", "pii": []}
+{"cau": "Gửi biên nhận đến xe01@example.invalid nhé.", "pii": [{"loai": "EMAIL", "gia_tri": "xe01@example.invalid"}]}
+{"cau": "Tôi đổi hộp thư sang XE02@EXAMPLE.INVALID.", "pii": [{"loai": "EMAIL", "gia_tri": "XE02@EXAMPLE.INVALID"}]}
+{"cau": "Xóa xe03+cu@example.invalid rồi thêm xe03+moi@example.invalid.", "pii": [{"loai": "EMAIL", "gia_tri": "xe03+cu@example.invalid"}, {"loai": "EMAIL", "gia_tri": "xe03+moi@example.invalid"}]}
+{"cau": "Hộp thư xe04@example.invalid đúng rồi, gửi lại cho xe04@example.invalid.", "pii": [{"loai": "EMAIL", "gia_tri": "xe04@example.invalid"}, {"loai": "EMAIL", "gia_tri": "xe04@example.invalid"}]}
+{"cau": "Tôi viết tách địa chỉ xe05 @ example.invalid cho dễ đọc.", "pii": [{"loai": "EMAIL", "gia_tri": "xe05 @ example.invalid"}]}
+{"cau": "Số liên lạc thử nghiệm là 0900000000.", "pii": [{"loai": "SDT", "gia_tri": "0900000000"}]}
+{"cau": "Gọi lại bằng số quốc tế +84900000000.", "pii": [{"loai": "SDT", "gia_tri": "+84900000000"}]}
+{"cau": "Tôi đã nhập 0900 000 000 nhưng không thấy mã.", "pii": [{"loai": "SDT", "gia_tri": "0900 000 000"}]}
+{"cau": "Số dự phòng 090-000-0000 đang khóa.", "pii": [{"loai": "SDT", "gia_tri": "090-000-0000"}]}
+{"cau": "Tài xế gọi 0300000000 hay 0800000000 vậy?", "pii": [{"loai": "SDT", "gia_tri": "0300000000"}, {"loai": "SDT", "gia_tri": "0800000000"}]}
+{"cau": "Căn cước giả lập 000000000001 cần xác thực.", "pii": [{"loai": "CCCD", "gia_tri": "000000000001"}]}
+{"cau": "Gỡ giấy tờ 000000000002 khỏi tài khoản.", "pii": [{"loai": "CCCD", "gia_tri": "000000000002"}]}
+{"cau": "Mã trên thẻ căn cước là 000 000 000 003.", "pii": [{"loai": "CCCD", "gia_tri": "000 000 000 003"}]}
+{"cau": "Đối chiếu KH-8101 với giấy tờ 000000000004.", "pii": [{"loai": "MA_KH", "gia_tri": "KH-8101"}, {"loai": "CCCD", "gia_tri": "000000000004"}]}
+{"cau": "Hãy khóa tạm KH-8102.", "pii": [{"loai": "MA_KH", "gia_tri": "KH-8102"}]}
+{"cau": "Mã hiển thị kh-8103 có đúng không?", "pii": [{"loai": "MA_KH", "gia_tri": "kh-8103"}]}
+{"cau": "Ứng dụng ghi KH8104 trên hóa đơn.", "pii": [{"loai": "MA_KH", "gia_tri": "KH8104"}]}
+{"cau": "Tài khoản KH-8105 dùng email xe05@example.invalid.", "pii": [{"loai": "MA_KH", "gia_tri": "KH-8105"}, {"loai": "EMAIL", "gia_tri": "xe05@example.invalid"}]}
+{"cau": "Tôi đã nhập KH-8106 hai lần, lần sau vẫn là KH-8106.", "pii": [{"loai": "MA_KH", "gia_tri": "KH-8106"}, {"loai": "MA_KH", "gia_tri": "KH-8106"}]}
+{"cau": "Tên trên vé là Mai Mây Tím.", "pii": [{"loai": "HO_TEN", "gia_tri": "Mai Mây Tím"}]}
+{"cau": "Đón ở nhà tôi tại 12 phố Mô Phỏng.", "pii": [{"loai": "DIA_CHI", "gia_tri": "12 phố Mô Phỏng"}]}
+{"cau": "Tên Lê Mây Xanh và nhà 7 ngõ Hư Cấu cần cập nhật.", "pii": [{"loai": "HO_TEN", "gia_tri": "Lê Mây Xanh"}, {"loai": "DIA_CHI", "gia_tri": "7 ngõ Hư Cấu"}]}
+{"cau": "Chủ thẻ Đỗ Sao Mẫu xác nhận đuôi thẻ 4321.", "pii": [{"loai": "HO_TEN", "gia_tri": "Đỗ Sao Mẫu"}, {"loai": "SO_THE", "gia_tri": "4321"}]}
+{"cau": "Không hiện bốn số cuối 6789 nữa nhé.", "pii": [{"loai": "SO_THE", "gia_tri": "6789"}]}
+{"cau": "Tôi chuyển về 88 đường Ví Dụ rồi.", "pii": [{"loai": "DIA_CHI", "gia_tri": "88 đường Ví Dụ"}]}
+{"cau": "Bỏ mã khuyến mãi cũ thế nào?", "pii": []}
+{"cau": "Đặt xe bảy chỗ có mất thêm phí chờ?", "pii": []}
+{"cau": "Tôi đợi hơn hai mươi phút rồi.", "pii": []}
+{"cau": "Cần mấy ngày để nhận hóa đơn điện tử?", "pii": []}
+{"cau": "Không cần gọi lại, tôi đã tìm thấy túi.", "pii": []}
+{"cau": "Mã lô thử nghiệm 000000000009 dùng để kiểm kê.", "pii": []}
+{"cau": "Số thứ tự vé là 0900000000, đây là vé mẫu.", "pii": []}
+{"cau": "Tổng tiền chuyến này là 75.000 đồng.", "pii": []}

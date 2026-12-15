@@ -1,4 +1,4 @@
-"""Bài E · Kê khai thành phần AI (ML-BOM) và chấm độ đầy đủ (TODO T11–T12).
+"""Bài E · Kê khai thành phần AI (ML-BOM) và chấm độ đầy đủ (T11–T12).
 
 CycloneDX là chuẩn kê khai thành phần phần mềm của OWASP; từ bản 1.5 có loại thành phần ``machine-learning-model`` kèm
 ``modelCard``. Công cụ như cdxgen (chế độ AI/ML-BOM) hay OWASP AIBOM Generator tự điền cho mô hình công khai trên
@@ -20,10 +20,21 @@ from pathlib import Path
 BOM = Path(__file__).resolve().parent / "novalm-mlbom.json"
 KHONG_RO = "KHONG_RO"
 
-# TODO T12: nhóm tự chọn ít nhất tám đường dẫn và trọng số (số dương, tổng đúng 100). Trường nào quan trọng hơn cho
+# T12: nhóm tự chọn ít nhất tám đường dẫn và trọng số (số dương, tổng đúng 100). Trường nào quan trọng hơn cho
 # một đơn vị đi thuê mô hình thì nặng hơn; ghi lý do vào ngay-13/cong-nghe.csv. Đường dẫn viết bằng dấu chấm, số là chỉ
 # mục danh sách, ví dụ "components.0.modelCard.modelParameters.task". Được thêm đường dẫn tới trường mới mà nhóm thêm.
-TRONG_SO: dict[str, float] = {}
+TRONG_SO: dict[str, float] = {
+    "components.0.version": 20,
+    "components.0.modelCard.modelParameters.datasets": 15,
+    "components.0.modelCard.quantitativeAnalysis.performanceMetrics": 15,
+    "components.0.supplier.name": 10,
+    "components.0.modelCard.modelParameters.task": 10,
+    "components.0.modelCard.considerations.technicalLimitations": 10,
+    "components.0.modelCard.modelParameters.inputs": 5,
+    "components.0.modelCard.modelParameters.outputs": 5,
+    "components.1.name": 5,
+    "components.2.name": 5,
+}
 
 
 def lay(bom, duong_dan: str):
@@ -49,9 +60,12 @@ def co_gia_tri(x) -> bool:
 
 
 def diem_day_du(bom: dict, trong_so: dict[str, float] | None = None) -> tuple[float, list[str]]:
-    """TODO T12. Trả về (điểm từ 0 tới 100, danh sách đường dẫn còn thiếu theo thứ tự trọng số giảm dần).
+    """Trả về (điểm từ 0 tới 100, danh sách đường dẫn còn thiếu theo thứ tự trọng số giảm dần).
     Điểm = tổng trọng số của các đường dẫn ``co_gia_tri``, làm tròn một chữ số. ``trong_so`` None thì dùng TRONG_SO."""
-    raise NotImplementedError("T12: viết diem_day_du")
+    ts = TRONG_SO if trong_so is None else trong_so
+    thieu = [k for k in ts if not co_gia_tri(lay(bom, k))]
+    thieu.sort(key=ts.get, reverse=True)
+    return round(sum(v for k, v in ts.items() if k not in thieu), 1), thieu
 
 
 def main() -> int:

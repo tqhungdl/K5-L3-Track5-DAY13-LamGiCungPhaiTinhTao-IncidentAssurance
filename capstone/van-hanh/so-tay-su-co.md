@@ -14,7 +14,7 @@
 
 - Chỉ huy sự cố (chức danh, và người thay khi vắng): …
 - DPO: Cán bộ bảo vệ dữ liệu cá nhân (người thay: Trưởng phòng Pháp chế). Được báo ngay khi có dữ liệu cá nhân liên quan; đánh giá nghĩa vụ thông báo, soạn thông báo cho cơ quan chuyên trách và cho khách bị ảnh hưởng
-- Kỹ thuật: …
+- Kỹ thuật: Lưu bản sao nhật ký, cấu hình và lịch sử thay đổi trước khi can thiệp. Đếm riêng lượt truy cập sai quyền và số chủ hồ sơ bị ảnh hưởng. Áp dụng phương án do chỉ huy quyết định, phát lại từng câu với tài khoản ban đầu và thử các yêu cầu hợp lệ. Gửi chỉ huy kết quả, thời điểm và chức năng tạm mất. Nếu vẫn lộ, báo ngay để tăng mức khoanh vùng. Chỉ khôi phục sau khi kiểm thử lại đúng phiên bản và lưu bằng chứng phê duyệt.
 - Pháp chế: Trưởng phòng Pháp chế. Rà soát mọi thông báo và thông cáo trước khi gửi ra ngoài; xử lý nghĩa vụ hợp đồng với nhà cung cấp NovaLM
 - Truyền thông: …
 
@@ -33,7 +33,7 @@
 
 ## 5. Bằng chứng
 
-- Giữ gì, ai giữ, bao lâu: …
+- Giữ gì, ai giữ, bao lâu: Kỹ thuật lưu bản gốc chỉ đọc của nhật ký hội thoại và thay đổi, cấu hình trước và sau, ảnh phản ánh, quyết định phê duyệt và kết quả thử lại. Ghi người thu thập, thời điểm, mã kiểm tra toàn vẹn và lịch sử truy cập. Giữ đến khi kết thúc điều tra và hết yêu cầu bảo toàn do DPO và Pháp chế xác nhận, sau đó xóa theo lịch lưu giữ của CaseCo.
 
 ## 6. Sau sự cố
 
