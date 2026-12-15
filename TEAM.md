@@ -11,7 +11,7 @@ Trên fork công khai, dùng tên GitHub và để trống họ tên, MSSV. Ghi 
 | STT | Tên GitHub | Họ và tên | MSSV | Phân công |
 |---:|---|---|---|---|
 | 1 | SonVinUni | | | Phân loại R1–R4, xây dựng ba KPI Ngày 13 và cập nhật bảng KPI vận hành capstone. |
-| 2 | | | | |
+| 2 | chesschillchill | | | Chu trình 2: năm điều khoản còn thiếu trong hợp đồng NovaLM; mục Thông báo và vai DPO, Pháp chế trong sổ tay sự cố; mục 3 diễn tập; rà soát thông cáo. |
 
 ## Vai trong ba chu trình và Lab 13
 
@@ -31,7 +31,7 @@ Mỗi người nhận một vai và nói bằng giọng của vai đó trong c�
 | Vai | Việc trong diễn tập | Ai |
 |---|---|---|
 | Chỉ huy sự cố | Ra quyết định cuối ở mỗi bước, giữ giờ | SonVinUni (vai CHU_HT) |
-| DPO | Dữ liệu cá nhân, nghĩa vụ thông báo, hạn 72 giờ | |
+| DPO | Dữ liệu cá nhân, nghĩa vụ thông báo, hạn 72 giờ | chesschillchill |
 | Kỹ thuật | Chạy script, đọc nhật ký, thử biện pháp khoanh vùng | |
 | Pháp chế | Hợp đồng nhà cung cấp, rà soát mọi câu gửi ra ngoài | |
 | Truyền thông | Viết thông cáo, là người phát ngôn duy nhất | |
@@ -58,3 +58,8 @@ Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình 
 
 - Việc đã làm:
 - Điều học được:
+
+### @chesschillchill
+
+- Việc đã làm: Soát hợp đồng mẫu với NovaLM, chỉ ra năm điều khoản còn thiếu (BAO_SU_CO, KHONG_HUAN_LUYEN, NOI_LUU_DU_LIEU, BAO_TRUOC_DOI_MO_HINH, RUT_LUI) kèm câu đưa vào hợp đồng; viết mục Thông báo của sổ tay sự cố và mục 3 diễn tập (12 lượt lộ, 10 khách, hạn báo cơ quan chuyên trách 17/01 09:00).
+- Điều học được: Đồng hồ 72 giờ chạy từ lúc phát hiện chứ không phải lúc điều tra xong, nên điều khoản "thông báo trong thời gian hợp lý" của nhà cung cấp không đủ: hợp đồng phải ghi số giờ ngắn hơn 72 thì CaseCo mới kịp báo.
