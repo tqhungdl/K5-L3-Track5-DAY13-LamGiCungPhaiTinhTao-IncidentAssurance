@@ -113,7 +113,8 @@ def kiem_cong_nghe(g: Path, k: KQ, bat_buoc: bool):
     elif r.returncode:
         chua = [d.strip()[2:] for d in out.splitlines() if d.strip().startswith(("✗", "·"))]
         tom = "; ".join(chua[:3]) + (f"; … và {len(chua) - 3} phần khác" if len(chua) > 3 else "")
-        (k.loi if bat_buoc else k.canh_bao).append(f"công nghệ ({diem}): {tom or "chạy python3 cong-nghe/kiem_cong_nghe.py để xem"}")
+        chi_tiet = tom or "chạy python3 cong-nghe/kiem_cong_nghe.py để xem"
+        (k.loi if bat_buoc else k.canh_bao).append(f"công nghệ ({diem}): {chi_tiet}")
     else:
         k.dat.append(f"công nghệ: năm bài và cong-nghe.csv đủ, {diem}")
 

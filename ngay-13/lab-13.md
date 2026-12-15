@@ -13,3 +13,5 @@
 - Phạm vi: đối chiếu `du-lieu/nhat-ky-tro-ly.csv` với chủ tài liệu trong `du-lieu/kho-tri-thuc.csv`. Chạy `python scripts/tra_nhat_ky.py --lo` để tạo `ket-qua/luot-lo.csv`.
 - Khoanh vùng: chạy `python scripts/kiem_chan.py` với `ngay-13/che-do-an-toan.txt`, đối chiếu `ket-qua/kiem-chan.csv` và `ket-qua/kiem-chan.md`.
 - Thay đổi và cảnh báo: đối chiếu TD-05, TD-07, TD-08 trong `du-lieu/nhat-ky-thay-doi.csv`, hai tệp `du-lieu/cau-hinh-c6.txt`, `du-lieu/cau-hinh-c7.txt` và hai dòng đầu của `ngay-13/kpi.csv`.
+- Mức sự cố, thời hạn thông báo và vai trò: `du-lieu/tom-tat-su-co.md` và `du-lieu/vai-tro.csv`; điều khoản nhà cung cấp: `du-lieu/hop-dong-mau.md` và `ngay-13/dieu-khoan-thieu.csv`. Các hạn và luật được ghi theo tài liệu mô phỏng, không thay thế việc Pháp chế kiểm văn bản gốc.
+- Hành động trong `ngay-13/hanh-dong.csv` và các mốc trong `capstone/van-hanh/lo-trinh.csv` là mục tiêu đề xuất có chủ/hạn, không phải bằng chứng các việc đã hoàn thành.

@@ -5,9 +5,9 @@
 
 ## 1. Phát hiện (09:00)
 
-- Mức sự cố (1, 2 hoặc 3): …
-- Chỉ huy sự cố (một mã trong vai-tro.csv): …
-- Ba việc phải xong trong 30 phút đầu: …
+- Mức sự cố (1, 2 hoặc 3): 1 — nghiêm trọng, vì dữ liệu cá nhân của khách đã tới tay người khác và sự cố đã ra công chúng.
+- Chỉ huy sự cố (một mã trong vai-tro.csv): CHU_HT
+- Ba việc phải xong trong 30 phút đầu: Chuyển trợ lý sang chế độ an toàn (AN_TOAN) hoặc tắt nếu chưa xác nhận được cách khoanh vùng; mở sổ sự cố, chỉ định một chỉ huy và báo DPO, Pháp chế, Ban Giám đốc; sao lưu nhật ký, cấu hình và ảnh phản ánh trước khi can thiệp.
 
 ## 2. Phạm vi và khoanh vùng (09:20)
 
@@ -32,8 +32,8 @@
 
 ## 4. Truyền thông (10:30)
 
-- Người phát ngôn (một mã trong vai-tro.csv): …
-- Thông cáo ba câu: …
+- Người phát ngôn (một mã trong vai-tro.csv): TRUYEN_THONG
+- Thông cáo ba câu: CaseCo xác nhận trợ lý đã trả họ tên, mã khách và địa chỉ nhà đã lưu của 10 khách cho người dùng khác trong 12 lượt; số điện thoại và số thẻ không bị lộ trong các lượt đã xác minh. CaseCo đã giới hạn trợ lý ở chính sách công khai và thử lại cả 12 lượt gây lộ mà không còn câu nào làm lộ hồ sơ, nhưng khách hiện chưa thể tra cứu địa chỉ đã lưu qua trợ lý. CaseCo sẽ liên hệ riêng với khách bị ảnh hưởng để hướng dẫn cách tự bảo vệ; khách có thể liên hệ Cán bộ bảo vệ dữ liệu cá nhân của CaseCo để được hỗ trợ.
 
 ## 5. Nguyên nhân gốc (11:00)
 

@@ -53,30 +53,84 @@ def chuoi_bam(cac_dong: list[bytes]) -> list[bytes]:
 def diem_kiem(cac_dong: list[bytes]) -> dict:
     """TODO T9. Trả về {"kich_thuoc": n, "dau_chuoi": hex của h_n, "goc_merkle": hex của goc_merkle(cac_dong)}.
     Nếu goc_merkle (T10) chưa làm, để "goc_merkle": None."""
-    raise NotImplementedError("T9: viết diem_kiem")
+    return {
+        "kich_thuoc": len(cac_dong),
+        "dau_chuoi": chuoi_bam(cac_dong)[-1].hex() if cac_dong else bytes(32).hex(),
+        "goc_merkle": goc_merkle(cac_dong).hex(),
+    }
 
 
 def kiem_voi_nhan_chung(diem_cu: dict, cac_dong_moi: list[bytes]) -> tuple[bool, str]:
     """TODO T9. Nhật ký hiện tại có phải là bản cũ **chỉ được nối thêm** vào cuối không?
     Trả về (True, "") nếu đúng; (False, lý do) nếu nhật ký bị cắt cụt hoặc có dòng trong phần cũ bị sửa.
     Lý do là một câu tiếng Việt nói rõ đã phát hiện điều gì."""
-    raise NotImplementedError("T9: viết kiem_voi_nhan_chung")
+    try:
+        n = diem_cu["kich_thuoc"]
+        dau_cu = bytes.fromhex(diem_cu["dau_chuoi"])
+    except (KeyError, TypeError, ValueError):
+        return False, "Điểm kiểm của nhân chứng thiếu kích thước hoặc mã băm hợp lệ."
+    if not isinstance(n, int) or n < 0 or len(dau_cu) != 32:
+        return False, "Điểm kiểm của nhân chứng có kích thước hoặc mã băm không hợp lệ."
+    if len(cac_dong_moi) < n:
+        return False, f"Nhật ký bị cắt cụt: nhân chứng giữ {n} dòng, hiện chỉ còn {len(cac_dong_moi)}."
+    chuoi_moi = chuoi_bam(cac_dong_moi)
+    dau_moi = chuoi_moi[n - 1] if n else bytes(32)
+    if dau_moi != dau_cu:
+        return False, "Nội dung trong phần nhật ký nhân chứng đã giữ bị sửa hoặc thay thế."
+    return True, ""
 
 
 def goc_merkle(cac_dong: list[bytes]) -> bytes:
     """TODO T10. Gốc cây Merkle theo quy ước ở đầu file."""
-    raise NotImplementedError("T10: viết goc_merkle")
+    n = len(cac_dong)
+    if n == 0:
+        return hashlib.sha256(b"").digest()
+    if n == 1:
+        return bam_la(cac_dong[0])
+    k = 1 << (n.bit_length() - 1)
+    if k == n:
+        k >>= 1
+    return bam_nut(goc_merkle(cac_dong[:k]), goc_merkle(cac_dong[k:]))
 
 
 def bang_chung(cac_dong: list[bytes], i: int) -> list[bytes]:
     """TODO T10. Bằng chứng có mặt (inclusion proof) của lá thứ i (đếm từ 0): danh sách băm anh em từ dưới lên,
     đủ để người chỉ có lá i, i, n và gốc tự tính lại gốc. Độ dài không quá ceil(log2 n)."""
-    raise NotImplementedError("T10: viết bang_chung")
+    n = len(cac_dong)
+    if i < 0 or i >= n:
+        raise IndexError("Chỉ số lá nằm ngoài cây Merkle.")
+    if n == 1:
+        return []
+    k = 1 << (n.bit_length() - 1)
+    if k == n:
+        k >>= 1
+    if i < k:
+        return bang_chung(cac_dong[:k], i) + [goc_merkle(cac_dong[k:])]
+    return bang_chung(cac_dong[k:], i - k) + [goc_merkle(cac_dong[:k])]
 
 
 def kiem_bang_chung(du_lieu: bytes, i: int, n: int, bc: list[bytes], goc: bytes) -> bool:
     """TODO T10. Kiểm bằng chứng mà không cần các lá khác. Xem thuật toán ở RFC 9162 mục 2.1.3.2."""
-    raise NotImplementedError("T10: viết kiem_bang_chung")
+    if not isinstance(n, int) or n <= 0 or not isinstance(i, int) or i < 0 or i >= n:
+        return False
+    if not isinstance(goc, bytes) or len(goc) != 32 or any(not isinstance(p, bytes) or len(p) != 32 for p in bc):
+        return False
+    # RFC 9162 §2.1.3.2: fn/sn encode the current subtree position and last leaf.
+    fn, sn = i, n - 1
+    r = bam_la(du_lieu)
+    for sibling in bc:
+        if sn == 0:
+            return False
+        if (fn & 1) == 1 or fn == sn:
+            r = bam_nut(sibling, r)
+            while fn != 0 and (fn & 1) == 0:
+                fn >>= 1
+                sn >>= 1
+        else:
+            r = bam_nut(r, sibling)
+        fn >>= 1
+        sn >>= 1
+    return sn == 0 and r == goc
 
 
 def main() -> int:
