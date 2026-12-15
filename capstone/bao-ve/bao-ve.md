@@ -30,6 +30,20 @@ Chúng tôi thử lại đúng 12 câu với tài khoản ban đầu. Khi trợ 
 
 Vì sao kiểm thử tuần trước không bảo vệ được khách hôm nay? Bản đã thử là c6, còn bản chạy thật là c7. Trước khi mở lại hồ sơ, chúng tôi cần bằng chứng phê duyệt và kết quả thử quyền trên chính bản sẽ triển khai.
 
+### Năm ưu tiên · SonVinUni · khoảng 1 phút
+
+Trong năm tới, tôi đề xuất năm ưu tiên theo thứ tự xử lý rủi ro. Đầu tiên, ngay quý một, chủ hệ thống thiết lập cổng phát hành, yêu cầu mọi thay đổi có phê duyệt và kết quả thử đúng phiên bản. Cũng trong quý một, Pháp chế hoàn tất phụ lục NovaLM về dữ liệu, báo sự cố và thay đổi mô hình.
+
+Sang quý hai, chủ dữ liệu giám sát toàn bộ lượt truy xuất hồ sơ, nhận cảnh báo sai quyền trong năm phút. DPO tổ chức diễn tập để kiểm tra việc khoanh vùng và chuẩn bị thông báo. Cuối cùng, quý ba kiểm tra độc lập các kiểm soát, quý bốn tổng kết KPI và kế hoạch năm sau. Mỗi việc đều có người chịu trách nhiệm và bằng chứng nghiệm thu trong lộ trình. Việc khôi phục trợ lý sau sự cố vẫn phải đáp ứng điều kiện kiểm thử và phê duyệt ngay tại thời điểm mở lại.
+
+### Chi phí và chỉ số · SonVinUni · khoảng 1 phút
+
+Tôi theo dõi ba chỉ số. Một là số lượt đọc hồ sơ khác chủ, mục tiêu bằng không. Hai là số lần triển khai thiếu duyệt hoặc thiếu kiểm thử đúng phiên bản, cũng bằng không. Ba là số sự cố nghiêm trọng quá ba mươi phút chưa được khoanh vùng.
+
+Nhật ký hiện có mười hai lượt đọc sai quyền. TD-07 thiếu duyệt và thử lại, còn TD-08 dùng kết quả thử c6 khi c7 đang chạy. Kết quả thử khoanh vùng đã hết lộ trong mười hai câu, nhưng cần ghi giờ kiểm chứng để kết luận có đạt ba mươi phút hay không.
+
+Chi phí gồm giờ làm của các đầu mối, vận hành giám sát và kiểm tra độc lập. Tôi đề xuất chủ hệ thống cùng Tài chính lập dự toán trong quý một, ghi số giờ, đơn giá và chi phí dịch vụ cho từng hạng mục, rồi trình ngân sách vận hành chăm sóc khách hàng. Hiện nhóm cần bổ sung báo giá và định mức để chốt tổng tiền.
+
 ## 3. Slide và quyết định cần ký
 
 - Slide (file trong `capstone/bao-ve/` hoặc link xem được không cần đăng nhập): `slides.html` (trình chiếu offline, dùng phím mũi tên hoặc nút điều hướng).

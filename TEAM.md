@@ -57,6 +57,11 @@ Bài trình bày 7 phút. Mỗi người nói ít nhất một phần, và hội
 
 Mỗi bạn sao chép mục dưới đây và ghi một việc cụ thể mình đã làm cùng một điều mình học được.
 
+### @SonVinUni
+
+- Việc đã làm: Phân loại bốn báo cáo R1–R4, xác định người nhận báo và hành động đầu tiên. Xây dựng ba KPI Ngày 13, đưa vào bộ tám KPI vận hành và đối chiếu số liệu với bằng chứng diễn tập. Chuẩn bị phần trình bày năm ưu tiên, chi phí và chỉ số.
+- Điều học được: KPI cần chỉ rõ đếm gì, ai nhận cảnh báo và khi nào phải hành động. Kết quả kiểm thử chỉ có giá trị khi gắn với đúng cấu hình đang chạy. Với sự cố mức 1, phải lưu cả giờ phát hiện và giờ kiểm chứng khoanh vùng mới đánh giá được mục tiêu 30 phút.
+
 ### @anhphongtrng
 
 - Việc đã làm: Dùng script kiểm tra phạm vi, so sánh các chế độ và lưu kết quả phát lại. Bổ sung bộ đo PII, kho theo phiên và bảng kê thành phần AI.
